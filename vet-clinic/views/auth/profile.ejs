@@ -1,0 +1,8 @@
+<%- include('../partials/header') %>
+<h2>Профиль</h2>
+<p>Имя: <%= user.name %></p>
+<p>Email: <%= user.email %></p>
+<p>Роль: <%= user.role %></p>
+<p>Дата регистрации: <%= user.createdAt.toLocaleString('ru-RU') %></p>
+<p>Последний вход: <%= user.lastLogin?.toLocaleString('ru-RU') %></p>
+<%- include('../partials/footer') %>

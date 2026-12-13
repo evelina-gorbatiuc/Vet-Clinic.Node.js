@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+  <h1>Ветеринарная клиника</h1>
+  <nav>
+    <a href="/">Главная</a>
+    <a href="/owners">Хозяева</a>
+    <a href="/pets">Питомцы</a>
+    <% if (locals.currentUser) { %>
+        <a href="/statistics">Статистика</a>
+  <a href="/profile">Профиль</a>
+  <form method="post" action="/logout" style="display:inline"><button>Выйти</button></form>
+<% } else { %>
+  <a href="/login">Вход</a>
+  <a href="/register">Регистрация</a>
+<% } %>
+  </nav>
+</header>
+<main>

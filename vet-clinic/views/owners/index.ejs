@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<h2>Хозяева</h2>
+<% if (locals.currentUser?.role === 'admin') { %>
+  <a href="/owners/new">Добавить хозяина</a>
+<% } %>
+<table>
+  <tr><th>ФИО</th><th>Телефон</th><th>Email</th></tr>
+  <% owners.forEach(o => { %>
+    <tr>
+      <td><a href="/owners/<%= o.id %>"><%= o.fullName %></a></td>
+      <td><%= o.phone %></td>
+      <td><%= o.email %></td>
+    </tr>
+  <% }) %>
+</table>
+<%- include('../partials/footer') %>

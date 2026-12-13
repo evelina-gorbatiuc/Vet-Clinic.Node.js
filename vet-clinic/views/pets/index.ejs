@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+<h2>Питомцы</h2>
+<% if (locals.currentUser?.role === 'admin') { %>
+  <a href="/pets/new">Добавить питомца</a>
+<% } %>
+
+<form method="get" action="/pets">
+  <input name="search" placeholder="Поиск по кличке" value="<%= filters.search %>">
+
+  <select name="species">
+    <option value="">Все виды</option>
+    <% speciesList.forEach(s => { %>
+      <option value="<%= s.species %>" <%= filters.species === s.species ? 'selected' : '' %>><%= s.species %></option>
+    <% }) %>
+  </select>
+
+  <select name="breed">
+    <option value="">Все породы</option>
+    <% breedList.forEach(b => { %>
+      <option value="<%= b.breed %>" <%= filters.breed === b.breed ? 'selected' : '' %>><%= b.breed %></option>
+    <% }) %>
+  </select>
+
+  <select name="sort">
+    <option value="">По кличке</option>
+    <option value="age_asc" <%= filters.sort === 'age_asc' ? 'selected' : '' %>>Возраст ↑</option>
+    <option value="age_desc" <%= filters.sort === 'age_desc' ? 'selected' : '' %>>Возраст ↓</option>
+  </select>
+
+  <button>Найти</button>
+  <a href="/pets">Сбросить</a>
+</form>
+
+<table>
+  <tr><th>Кличка</th><th>Вид</th><th>Порода</th><th>Возраст</th><th>Хозяин</th></tr>
+  <% pets.forEach(p => { %>
+    <tr>
+      <td><a href="/pets/<%= p.id %>"><%= p.name %></a></td>
+      <td><%= p.species %></td>
+      <td><%= p.breed %></td>
+      <td><%= p.age %></td>
+      <td><a href="/owners/<%= p.owner.id %>"><%= p.owner.fullName %></a></td>
+    </tr>
+  <% }) %>
+</table>
+<%- include('../partials/footer') %>

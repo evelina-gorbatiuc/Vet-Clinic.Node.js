@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<h2>Статистика</h2>
+<p>Всего питомцев: <%= total %></p>
+<p>Средний вес: <%= avgWeight %> кг</p>
+<p>Самый старший: <%= oldest ? `${oldest.name} (возраст: ${oldest.age})` : 'нет данных' %></p>
+
+<h3>По видам</h3>
+<ul>
+  <% bySpecies.forEach(s => { %>
+    <li><%= s.species %>: <%= s.count %></li>
+  <% }) %>
+</ul>
+<%- include('partials/footer') %>

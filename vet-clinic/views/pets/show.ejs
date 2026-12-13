@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<h2><%= pet.name %></h2>
+<p>Вид: <%= pet.species %></p>
+<p>Порода: <%= pet.breed %></p>
+<p>Возраст (лет): <%= pet.age %></p>
+<p>Вес (кг): <%= pet.weight %></p>
+<p>Хозяин: <a href="/owners/<%= pet.owner.id %>"><%= pet.owner.fullName %></a></p>
+
+<% if (locals.currentUser?.role === 'admin') { %>
+  <a href="/pets/<%= pet.id %>/edit">Редактировать</a>
+  <form method="post" action="/pets/<%= pet.id %>/delete" onsubmit="return confirm('Удалить питомца?')">
+    <button>Удалить</button>
+  </form>
+<% } %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<h2><%= owner.fullName %></h2>
+<p>Телефон: <%= owner.phone %></p>
+<p>Email: <%= owner.email %></p>
+<p>Адрес: <%= owner.address %></p>
+
+<h3>Питомцы</h3>
+<ul>
+  <% owner.pets.forEach(p => { %>
+    <li><a href="/pets/<%= p.id %>"><%= p.name %></a> (<%= p.species %>)</li>
+  <% }) %>
+</ul>
+
+<% if (locals.currentUser?.role === 'admin') { %>
+  <a href="/owners/<%= owner.id %>/edit">Редактировать</a>
+  <form method="post" action="/owners/<%= owner.id %>/delete" onsubmit="return confirm('Удалить хозяина и его питомцев?')">
+    <button>Удалить</button>
+  </form>
+<% } %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<h2><%= title %></h2>
+<% (locals.errors || []).forEach(e => { %><p style="color:red"><%= e %></p><% }) %>
+<form method="post" action="<%= action %>">
+  <p><label>Кличка <input name="name" value="<%= pet.name || '' %>" required></label></p>
+  <p><label>Вид <input name="species" value="<%= pet.species || '' %>" required></label></p>
+  <p><label>Порода <input name="breed" value="<%= pet.breed || '' %>" required></label></p>
+  <p><label>Возраст (лет) <input type="number" name="age" min="0" value="<%= pet.age ?? '' %>" required></label></p>
+  <p><label>Вес (кг) <input type="number" name="weight" min="0.1" step="0.1" value="<%= pet.weight ?? '' %>" required></label></p>
+  <p><label>Хозяин
+    <select name="ownerId" required>
+      <option value="">Выберите хозяина</option>
+      <% owners.forEach(o => { %>
+        <option value="<%= o.id %>" <%= pet.ownerId === o.id ? 'selected' : '' %>><%= o.fullName %></option>
+      <% }) %>
+    </select>
+  </label></p>
+  <button>Сохранить</button>
+</form>
+<%- include('../partials/footer') %>

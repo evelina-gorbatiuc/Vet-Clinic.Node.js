@@ -1,0 +1,54 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #f4f4f4;
+}
+
+header, footer {
+  background-color: #2f7d6d;
+  color: white;
+  padding: 15px 30px;
+}
+
+nav a {
+  color: white;
+  margin-right: 15px;
+}
+
+main {
+  padding: 30px;
+  min-height: 60vh;
+}
+
+table {
+  border-collapse: collapse;
+  background-color: white;
+  margin-top: 15px;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px 15px;
+}
+
+th {
+  background-color: #dcefea;
+}
+
+input, select, button {
+  padding: 6px;
+  margin-top: 5px;
+}
+
+#notifications {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+}
+
+.toast {
+  background-color: white;
+  border: 2px solid #2f7d6d;
+  padding: 10px;
+  margin-bottom: 8px;
+}

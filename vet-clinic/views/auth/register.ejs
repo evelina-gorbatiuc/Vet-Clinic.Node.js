@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+<h2>Регистрация</h2>
+<% errors.forEach(e => { %><p style="color:red"><%= e %></p><% }) %>
+<form method="post" action="/register">
+  <p><label>Имя <input name="name" value="<%= data.name || '' %>"></label></p>
+  <p><label>Email <input name="email" value="<%= data.email || '' %>"></label></p>
+  <p><label>Пароль <input type="password" name="password"></label></p>
+  <p><label>Повтор пароля <input type="password" name="confirm"></label></p>
+  <button>Зарегистрироваться</button>
+</form>
+<%- include('../partials/footer') %>

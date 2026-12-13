@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+<h2><%= title %></h2>
+<% (locals.errors || []).forEach(e => { %><p style="color:red"><%= e %></p><% }) %>
+<form method="post" action="<%= action %>">
+  <p><label>ФИО <input name="fullName" value="<%= owner.fullName || '' %>" required></label></p>
+  <p><label>Телефон <input name="phone" value="<%= owner.phone || '' %>" required></label></p>
+  <p><label>Email <input type="email" name="email" value="<%= owner.email || '' %>" required></label></p>
+  <p><label>Адрес <input name="address" value="<%= owner.address || '' %>" required></label></p>
+  <button>Сохранить</button>
+</form>
+<%- include('../partials/footer') %>
